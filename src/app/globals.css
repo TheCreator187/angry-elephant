@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --bone: #f3efe6;
+  --ink: #0e0e0c;
+  --forest: #1f3d2a;
+  --forest-mid: #2a5238;
+  --citrus: #d6ff3f;
+  --muted: #6b6a63;
+  --line: rgba(14, 14, 12, 0.12);
+  --background: var(--bone);
+  --foreground: var(--ink);
+  --header-h: 4rem;
+  --page-pad-x: 1rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: 5rem;
+    --page-pad-x: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-pad-x: 2rem;
+  }
+}
+
+@theme inline {
+  --color-bone: var(--bone);
+  --color-ink: var(--ink);
+  --color-forest: var(--forest);
+  --color-forest-mid: var(--forest-mid);
+  --color-citrus: var(--citrus);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-dm-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+::selection {
+  background: var(--citrus);
+  color: var(--ink);
+}
+
+a,
+button {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--citrus);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-syne), system-ui, sans-serif;
+}
+
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* Prevent long product names / URLs from blowing layout */
+.break-clean {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
